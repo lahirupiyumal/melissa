@@ -707,6 +707,66 @@ textarea { min-height:98px; }
 /* Keep the current page visible in desktop and mobile navigation. */
 .nav a[aria-current="page"] { color:var(--gold); }
 .nav a:not(.btn)[aria-current="page"]::after { transform:scaleX(1); }
+
+/* Home additions: charcoal backgrounds blend from the hero into the footer. */
+#home .home-dining {
+  padding:clamp(64px,8vw,110px) 0;
+  background:linear-gradient(180deg,#090a0b 0%,#0d0e0d 28%,#0d0e0d 100%);
+}
+#home .dining-layout { display:grid; grid-template-columns:1.08fr 1fr; gap:clamp(36px,6vw,86px); align-items:center; }
+#home .dining-photo { position:relative; margin:0; overflow:hidden; border-radius:5px; background:#22211e; }
+#home .dining-photo img { display:block; width:100%; height:580px; object-fit:cover; }
+#home .dining-photo figcaption { position:absolute; inset:auto 0 0; padding:70px 28px 26px; background:linear-gradient(transparent,#000b); color:#fff3e3; font-size:.875rem; font-weight:500; letter-spacing:.04em; }
+#home .dining-kicker,#home .booking-kicker { color:#d0ac79; font-size:.75rem; font-weight:600; line-height:1.6; letter-spacing:.16em; text-transform:uppercase; margin:0 0 24px; }
+#home .dining-copy h2,#home .booking-content h2 { font:500 clamp(2.25rem,3.9vw,3.75rem)/1.17 'Playfair Display',serif; letter-spacing:-.04em; color:#faf5ec; margin:0 0 24px; }
+#home .dining-copy h2 em,#home .booking-content h2 em { font-weight:400; color:#d0ac79; }
+#home .dining-description { margin:0; font-size:1rem; line-height:1.85; color:#bdb7ae; }
+#home .dining-list { margin:30px 0 28px; }
+#home .dining-list > div { display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding:19px 0; border-bottom:1px solid #ffffff14; }
+#home .dining-list dt { flex-shrink:0; font:600 1.25rem/1.4 'Playfair Display',serif; color:#f5eee3; }
+#home .dining-list dd { margin:0; color:#bdb7ae; font-size:.85rem; line-height:1.6; text-align:right; }
+#home .dining-button,#home .booking-button { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:13px 25px; border:1px solid #ffffff50; border-radius:999px; color:#faf5ec; background:#ffffff02; font-size:.9rem; font-weight:700; line-height:1.5; transition:background .2s,border-color .2s; }
+#home .dining-button:hover,#home .booking-call:hover { background:#b5956814; border-color:#b59568; }
+#home .dining-button:focus-visible,#home .booking-button:focus-visible { outline:2px solid #d0ac79; outline-offset:5px; }
+#home .home-booking {
+  padding:clamp(72px,8vw,110px) 0;
+  text-align:center;
+  border-top:1px solid #b5956815;
+  background:radial-gradient(ellipse at 50% 75%,#b5956817,transparent 72%),linear-gradient(180deg,#0d0e0d,#0d0e0c);
+}
+#home .booking-content { max-width:1000px; }
+#home .booking-kicker { margin-bottom:28px; }
+#home .booking-content h2 { max-width:860px; margin:0 auto; font-size:clamp(2.25rem,4vw,3.75rem); }
+#home .booking-description { max-width:540px; margin:28px auto 32px; color:#bdb7ae; font-size:1rem; line-height:1.85; text-wrap:pretty; }
+#home .booking-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px; }
+#home .booking-button { border-color:#b59568; background:#b59568; color:#19150e; }
+#home .booking-button:hover { background:#c2a279; border-color:#c2a279; }
+#home .booking-call { border-color:#ffffff50; background:#ffffff02; color:#faf5ec; }
+#home .booking-address { margin:30px 0 0; color:#bdb7ae; font-size:.85rem; line-height:1.8; }
+@media(max-width:900px) {
+  #home .dining-layout { gap:32px; }
+  #home .dining-photo img { height:580px; }
+  #home .dining-list > div { display:block; padding:16px 0; }
+  #home .dining-list dd { text-align:left; margin-top:5px; }
+}
+@media(max-width:650px) {
+  #home .home-dining { padding:56px 0; }
+  #home .dining-layout { grid-template-columns:1fr; gap:36px; }
+  #home .dining-photo img { height:auto; aspect-ratio:1/1; }
+  #home .dining-photo figcaption { padding:50px 22px 22px; }
+  #home .dining-copy h2 { font-size:clamp(2.15rem,7.7vw,3rem); }
+  #home .dining-kicker { margin-bottom:18px; font-size:.7rem; letter-spacing:.13em; }
+  #home .dining-list > div { display:flex; gap:14px; }
+  #home .dining-list dd { margin-top:0; text-align:right; max-width:58%; font-size:.8rem; }
+  #home .dining-button { width:100%; }
+  #home .home-booking { padding:64px 0; }
+  #home .booking-kicker { margin-bottom:22px; font-size:.7rem; letter-spacing:.13em; }
+  #home .booking-content h2 { font-size:clamp(2rem,7.5vw,2.8rem); line-height:1.22; }
+  #home .booking-description { margin:24px auto 28px; }
+  #home .booking-actions { flex-direction:column; align-items:stretch; max-width:330px; margin-inline:auto; gap:12px; }
+  #home .booking-address { margin-top:26px; font-size:.8rem; }
+}
+@media(prefers-reduced-motion:reduce) { #home .dining-button,#home .booking-button { transition:none; } }
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
@@ -728,7 +788,39 @@ textarea { min-height:98px; }
 </div>
 <ul class="hero-note" aria-label="Available services"><li>Dine in</li><li>Takeaway</li><li>Delivery</li><li>BYOB</li></ul>
 </div>
-</section></main><footer class="site-footer" id="contact" aria-label="Website footer">
+</section><section class="home-dining" id="home-dining" aria-labelledby="dining-title">
+<div class="wrap dining-layout">
+<figure class="dining-photo">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Golden pizza with tomatoes and herbs on a wooden board" loading="lazy" width="1200" height="1200"/>
+<figcaption>For the love of good food.</figcaption>
+</figure>
+<div class="dining-copy">
+<p class="dining-kicker">Something for every craving</p>
+<h2 id="dining-title">Many flavours.<br/>One <em>happy table.</em></h2>
+<p class="dining-description">From Italian favourites to the comfort of Sri Lankan food, find a little of what you love and something new to share.</p>
+<dl class="dining-list">
+<div><dt>Italian</dt><dd>Wood-fired pizza &amp; pasta</dd></div>
+<div><dt>Sri Lankan</dt><dd>Local favourites &amp; kottu</dd></div>
+<div><dt>Indian</dt><dd>Rich spices &amp; comforting flavours</dd></div>
+<div><dt>Mexican</dt><dd>Bold flavours &amp; colourful choices</dd></div>
+</dl>
+<a class="dining-button" href="food-drinks.html">Discover food &amp; drinks</a>
+</div>
+</div>
+</section>
+<section class="home-booking" id="home-booking" aria-labelledby="booking-title">
+<div class="wrap booking-content">
+<p class="booking-kicker">Your table is waiting</p>
+<h2 id="booking-title">Bring your people.<br/>We’ll bring the <em>good food.</em></h2>
+<p class="booking-description">Make your next catch-up a little more special. Message our team to arrange your visit to Melissa’s.</p>
+<div class="booking-actions">
+<a class="booking-button" href="contact.html#reserve">Reserve a table</a>
+<a class="booking-button booking-call" href="tel:+94705260260">Call 070 5 260 260</a>
+</div>
+<p class="booking-address">No. 151, Kandy Road · Yakkala, Sri Lanka</p>
+</div>
+</section>
+</main><footer class="site-footer" id="contact" aria-label="Website footer">
 <div class="wrap">
 <div class="footer-grid">
 <div class="footer-intro">
