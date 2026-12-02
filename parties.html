@@ -539,7 +539,6 @@ textarea { min-height:98px; }
 .occasion-card img { display:block; width:100%; height:305px; object-fit:cover; transition:transform .45s ease; }
 .occasion-card:hover img { transform:scale(1.075); }
 .occasion-card-label { position:absolute; z-index:1; bottom:0; left:0; right:0; display:flex; align-items:end; justify-content:space-between; gap:12px; padding:22px; font:600 1.33rem/1.15 'Playfair Display',serif; }
-.occasion-card-label span:last-child { color:var(--gold); font:400 1.5rem 'DM Sans',sans-serif; }
 @media(max-width:900px) { .occasion-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:580px) { .occasion-heading { display:block; } .occasion-heading p { margin-top:14px; } .occasion-cards { gap:12px; } .occasion-card,.occasion-card img { min-height:225px; height:225px; } .occasion-card-label { padding:14px; font-size:1.08rem; } }
 @media(max-width:410px) { .occasion-cards { grid-template-columns:1fr; } .occasion-card,.occasion-card img { height:245px; } }
@@ -601,6 +600,10 @@ textarea { min-height:98px; }
   .site-footer .footer-meta-links { gap:12px 20px; }
 }
 @media(prefers-reduced-motion:reduce) { .site-footer a { transition:none; } }
+
+/* Keep the current page visible in desktop and mobile navigation. */
+.nav a[aria-current="page"] { color:var(--gold); }
+.nav a:not(.btn)[aria-current="page"]::after { transform:scaleX(1); }
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
@@ -609,7 +612,7 @@ textarea { min-height:98px; }
 <button aria-expanded="false" aria-label="Open navigation" class="menu-toggle">
      ☰
     </button>
-<nav class="nav" id="nav"><a href="index.html">Home</a><a href="food-drinks.html">Food &amp; drinks</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html">Event</a><a href="contact.html">Contact</a><a class="btn" href="contact.html#reserve">Reserve a table</a></nav>
+<nav class="nav" id="nav"><a href="index.html">Home</a><a href="food-drinks.html">Food &amp; drinks</a><a href="experience.html">The experience</a><a href="parties.html" aria-current="page">Parties</a><a href="event.html">Event</a><a href="contact.html">Contact</a><a class="btn" href="contact.html#reserve">Reserve a table</a></nav>
 </div>
 </header><main id="main"><section class="section" id="parties">
 <div class="wrap split">
@@ -642,35 +645,35 @@ textarea { min-height:98px; }
 <div class="occasion-cards">
 <article class="occasion-card">
 <img alt="Birthday parties" data-image-key="event-birthday" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&amp;q=85';" src="images/events/birthday_party.png"/>
-<div class="occasion-card-label"><span>Birthday parties</span><span aria-hidden="true">↗</span></div>
+<div class="occasion-card-label"><span>Birthday parties</span></div>
 </article>
 <article class="occasion-card">
 <img alt="Bride-to-be celebrations" data-image-key="event-bride" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&amp;q=85';" src="images/events/bride_to_be.jpg"/>
-<div class="occasion-card-label"><span>Bride-to-be celebrations</span><span aria-hidden="true">↗</span></div>
+<div class="occasion-card-label"><span>Bride-to-be celebrations</span></div>
 </article>
 <article class="occasion-card">
 <img alt="Baby showers" data-image-key="event-baby" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=800&amp;q=85';" src="images/events/baby shower.png"/>
-<div class="occasion-card-label"><span>Baby showers</span><span aria-hidden="true">↗</span></div>
+<div class="occasion-card-label"><span>Baby showers</span></div>
 </article>
 <article class="occasion-card">
 <img alt="Family gatherings" data-image-key="event-family" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&amp;q=85';" src="images/events/baby shower.png"/>
-<div class="occasion-card-label"><span>Family gatherings</span><span aria-hidden="true">↗</span></div>
+<div class="occasion-card-label"><span>Family gatherings</span></div>
 </article>
 <article class="occasion-card">
 <img alt="Weddings" data-image-key="event-wedding" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=800&amp;q=85';" src="images/events/wedding_image.jpg"/>
-<div class="occasion-card-label"><span>Weddings</span><span aria-hidden="true">↗</span></div>
+<div class="occasion-card-label"><span>Weddings</span></div>
 </article>
 <article class="occasion-card">
 <img alt="Engagements" data-image-key="event-engagement" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&amp;q=85';" src="images/events/engedgement.JPG"/>
-<div class="occasion-card-label"><span>Engagements</span><span aria-hidden="true">↗</span></div>
+<div class="occasion-card-label"><span>Engagements</span></div>
 </article>
 <article class="occasion-card">
 <img alt="Corporate events" data-image-key="event-corporate" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540317580384-e5d43867caa6?w=800&amp;q=85';" src="images/events/vip_rooms.png"/>
-<div class="occasion-card-label"><span>Corporate events</span><span aria-hidden="true">↗</span></div>
+<div class="occasion-card-label"><span>Corporate events</span></div>
 </article>
 <article class="occasion-card">
 <img alt="Any other special occasion" data-image-key="event-special" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&amp;q=85';" src="images/events/special.jpg"/>
-<div class="occasion-card-label"><span>Any other special occasion</span><span aria-hidden="true">↗</span></div>
+<div class="occasion-card-label"><span>Any other special occasion</span></div>
 </article>
 </div>
 </div>

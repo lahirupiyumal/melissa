@@ -703,6 +703,10 @@ textarea { min-height:98px; }
   .site-footer .footer-meta-links { gap:12px 20px; }
 }
 @media(prefers-reduced-motion:reduce) { .site-footer a { transition:none; } }
+
+/* Keep the current page visible in desktop and mobile navigation. */
+.nav a[aria-current="page"] { color:var(--gold); }
+.nav a:not(.btn)[aria-current="page"]::after { transform:scaleX(1); }
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
