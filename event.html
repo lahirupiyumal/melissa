@@ -624,9 +624,10 @@ textarea { min-height:98px; }
 
 /* Event detail page. Styles are internal and isolated from the other pages. */
 /* The featured banner uses dedicated artwork or the first upcoming event poster. */
-.upcoming-banner { width:calc(100% - 64px); max-width:1320px; margin:0 auto 40px; border:1px solid #b5956833; border-radius:20px; overflow:hidden; background:radial-gradient(ellipse at 20% 0%,#58412b,transparent 65%),#17191e; height:clamp(140px,28vw,380px); }
+.upcoming-banner { position:relative; container-type:inline-size; width:calc(100% - 64px); max-width:1320px; margin:0 auto 40px; border:1px solid #b5956833; border-radius:20px; overflow:hidden; background:radial-gradient(ellipse at 20% 0%,#58412b,transparent 65%),#17191e; height:clamp(140px,28vw,380px); }
 .upcoming-banner[hidden], .upcoming-banner img[hidden], .upcoming-banner-placeholder[hidden] { display:none; }
 .upcoming-banner img { display:block; width:100%; height:100%; object-fit:cover; object-position:center bottom; }
+.upcoming-banner-label { position:absolute; z-index:1; left:50%; bottom:calc(max(58%,21.42cqw) + 20px); transform:translateX(-50%); margin:0; color:#ffd700; font-size:clamp(1.25rem,3vw,2.75rem); font-weight:800; line-height:1.2; letter-spacing:.16em; text-shadow:0 2px 8px #000,0 0 16px #000; pointer-events:none; }
 .upcoming-banner-placeholder { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:24px; text-align:center; }
 .upcoming-banner-placeholder p { margin:0; color:#edbc66; font-size:.875rem; letter-spacing:.14em; text-transform:uppercase; }
 .upcoming-banner-placeholder h1 { margin:0; font:600 clamp(1.75rem,4vw,3.5rem)/1.15 'Playfair Display',serif; color:#f5eee4; }
@@ -677,6 +678,7 @@ textarea { min-height:98px; }
 </div>
 </header><main id="main" class="event-page">
 <section class="upcoming-banner" aria-label="Featured upcoming event">
+<p class="upcoming-banner-label">UPCOMING</p>
 <img id="upcoming-banner-image" src="images/events/ritmo-di-notte-4-banner.jpg" alt="Ritmo di Notte 4 — Stay Tuned" width="2340" height="866" fetchpriority="high"/>
 <div class="upcoming-banner-placeholder" id="upcoming-banner-placeholder" hidden><p>Upcoming event</p><h1 id="upcoming-banner-title">Ritmo di Notte 4</h1><span>Poster coming soon · Stay tuned</span></div>
 </section>
