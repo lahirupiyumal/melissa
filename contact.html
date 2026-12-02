@@ -605,6 +605,22 @@ textarea { min-height:98px; }
 /* Keep the current page visible in desktop and mobile navigation. */
 .nav a[aria-current="page"] { color:var(--gold); }
 .nav a:not(.btn)[aria-current="page"]::after { transform:scaleX(1); }
+
+/* Gold action buttons use the matching outlined design. */
+.btn:not(.outline) {
+  background:#b595680b;
+  border:1px solid #b5956870;
+  border-radius:999px;
+  color:#dfc49f;
+  box-shadow:none;
+}
+.btn:not(.outline):hover {
+  background:#b595681c;
+  border-color:#b59568;
+  color:#dfc49f;
+  box-shadow:none;
+  transform:none;
+}
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
