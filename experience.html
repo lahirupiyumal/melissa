@@ -621,6 +621,68 @@ textarea { min-height:98px; }
   box-shadow:none;
   transform:none;
 }
+
+/* Centered introduction for the experience page. */
+#experience .section-head {
+  max-width:860px;
+  margin:0 auto 52px;
+  padding:24px 0 0;
+  text-align:center;
+}
+#experience .section-head h2 {
+  margin:0;
+  font:500 clamp(2.15rem,4.5vw,4rem)/1.2 'Playfair Display',serif;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+#experience .section-head h2 em {
+  color:#dfb771;
+  font-weight:500;
+}
+#experience .section-head::after {
+  content:'';
+  display:block;
+  width:120px;
+  height:2px;
+  margin:26px auto 0;
+  background:linear-gradient(90deg,transparent,#dfb771,transparent);
+}
+@media(max-width:580px) {
+  #experience .section-head { margin-bottom:32px; padding-top:12px; }
+  #experience .section-head::after { width:88px; margin-top:20px; }
+}
+
+
+#experience .feature-photo-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+#experience .feature-photo-card .feature-photo {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+#experience .feature-photo-card::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,#00000005 15%,#00000075 55%,#000000e6 100%);
+}
+#experience .feature-photo-card b { color:#fff7e9; }
+#experience .feature-photo-card p { color:#f1e6d6; }
+
+
+#experience .feature-live-music .feature-photo { object-position:65% center; }
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
@@ -634,21 +696,11 @@ textarea { min-height:98px; }
 </header><main id="main"><section class="section" id="experience">
 <div class="wrap">
 <div class="section-head">
-<span class="eyebrow">
-       More than a meal
-      </span>
-<h2>
-       Your place for every kind of gathering.
-      </h2>
-<p>
-       From a casual coffee to a big celebration, settle in and enjoy the atmosphere at Melissa’s Food Court.
-      </p>
+<h2>Your place for<br/><em>every kind of gathering.</em></h2>
 </div>
 <div class="features">
-<div class="feature">
-<span class="icon">
-        ✦
-       </span>
+<div class="feature feature-wood-fired feature-photo-card">
+<img class="feature-photo" src="images/experience/wood-fired-pizza.png" alt="Fresh basil pizza beside a glowing wood-fired oven" width="1536" height="1024" loading="lazy"/>
 <b>
         Wood-fired flavour
        </b>
@@ -656,10 +708,8 @@ textarea { min-height:98px; }
         Pizza fresh from the oven, alongside favourites for every appetite.
        </p>
 </div>
-<div class="feature">
-<span class="icon">
-        ♫
-       </span>
+<div class="feature feature-live-music feature-photo-card">
+<img class="feature-photo" src="images/experience/live-music.png" alt="Live music stage with a microphone, guitar and drums under warm lights" width="1672" height="941" loading="lazy"/>
 <b>
         Live music
        </b>
@@ -667,10 +717,8 @@ textarea { min-height:98px; }
         Good food feels even better with music and friends.
        </p>
 </div>
-<div class="feature">
-<span class="icon">
-        ♧
-       </span>
+<div class="feature feature-vip feature-photo-card">
+<img class="feature-photo" src="images/experience/vip-party-spaces.png" alt="VIP karaoke room with lounge seating, party lighting and a karaoke screen" width="1672" height="941" loading="lazy"/>
 <b>
         VIP rooms &amp; party spaces
        </b>
@@ -678,10 +726,8 @@ textarea { min-height:98px; }
         Private VIP karaoke rooms, party areas and a garden for celebrations.
        </p>
 </div>
-<div class="feature">
-<span class="icon">
-        ✧
-       </span>
+<div class="feature feature-byob feature-photo-card">
+<img class="feature-photo" src="images/experience/byob-welcome.png" alt="Drinks and pizza on a garden table beneath warm lights beside a BYOB Welcome sign" width="1672" height="941" loading="lazy"/>
 <b>
         BYOB welcome
        </b>
