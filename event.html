@@ -623,13 +623,23 @@ textarea { min-height:98px; }
 }
 
 /* Event detail page. Styles are internal and isolated from the other pages. */
+/* The featured banner uses the first upcoming event poster. */
+.upcoming-banner { width:calc(100% - 64px); max-width:1320px; margin:0 auto 40px; border:1px solid #b5956833; border-radius:20px; overflow:hidden; background:radial-gradient(ellipse at 20% 0%,#58412b,transparent 65%),#17191e; aspect-ratio:2.85; }
+.upcoming-banner[hidden], .upcoming-banner img[hidden], .upcoming-banner-placeholder[hidden] { display:none; }
+.upcoming-banner img { display:block; width:100%; height:100%; object-fit:contain; }
+.upcoming-banner-placeholder { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:24px; text-align:center; }
+.upcoming-banner-placeholder p { margin:0; color:#edbc66; font-size:.875rem; letter-spacing:.14em; text-transform:uppercase; }
+.upcoming-banner-placeholder h1 { margin:0; font:600 clamp(1.75rem,4vw,3.5rem)/1.15 'Playfair Display',serif; color:#f5eee4; }
+.upcoming-banner-placeholder span { color:#b4b6c1; font-size:.9375rem; }
+@media(max-width:700px) { .upcoming-banner { width:calc(100% - 32px); aspect-ratio:1.6; margin-bottom:28px; border-radius:14px; } }
+
 /* Event collection */
 .event-page { padding:132px 0 72px; background:#0d1012; color:#f3f3f5; }
-.event-collection { width:calc(100% - 64px); max-width:1600px; margin:auto; }
+.event-collection { width:calc(100% - 64px); max-width:1320px; margin:auto; }
 .collection-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:24px; }
 .collection-heading h1 { margin:0; font:700 clamp(1.5rem,2.3vw,2rem)/1.3 'DM Sans',sans-serif; letter-spacing:-.045em; }
 .collection-heading p { margin:0; color:#999da7; font-size:.9rem; white-space:nowrap; }
-.event-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; }
+.event-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
 .collection-card { min-width:0; display:flex; flex-direction:column; background:#181b21; border:1px solid #34363e; border-radius:18px; overflow:hidden; transition:border-color .2s,transform .2s; }
 .collection-card.upcoming { border-color:#bd8c35; }
 .collection-card:hover { border-color:#bd8c35; transform:translateY(-4px); }
@@ -640,21 +650,20 @@ textarea { min-height:98px; }
 .poster-placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; height:100%; color:#aaa6a1; text-align:center; padding:40px 16px; }
 .poster-placeholder svg { width:38px; height:38px; color:#aa9675; }
 .poster-placeholder span { font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; }
-.collection-card-body { padding:20px 18px 18px; display:flex; flex-direction:column; flex:1; }
+.collection-card-body { padding:16px 16px 14px; display:flex; flex-direction:column; flex:1; }
 .event-number { margin:0 0 10px; color:#9599a5; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; }
 .collection-card h2 { margin:0; font:700 clamp(1rem,1.45vw,1.5rem)/1.25 'DM Sans',sans-serif; letter-spacing:-.045em; }
-.card-performer { margin:10px 0 22px; color:#edb854; font-size:.9375rem; }
-.card-facts { display:grid; gap:12px; margin:0 0 24px; padding:0; list-style:none; color:#b4b6c1; font-size:.875rem; line-height:1.5; }
+.card-performer { margin:8px 0 16px; color:#edb854; font-size:.9375rem; }
+.card-facts { display:grid; gap:10px; margin:0 0 18px; padding:0; list-style:none; color:#b4b6c1; font-size:.875rem; line-height:1.5; }
 .card-facts li { display:flex; align-items:flex-start; gap:10px; }
 .card-facts svg { width:18px; height:20px; flex-shrink:0; margin-top:1px; }
-.card-status { margin:auto 0 0; padding-top:17px; border-top:1px solid #37393e; color:#bfc2cc; font-size:.8125rem; font-weight:700; }
+.card-status { margin:auto 0 0; padding-top:14px; border-top:1px solid #37393e; color:#bfc2cc; font-size:.8125rem; font-weight:700; }
 .card-status:before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:#76bd97; margin-right:8px; }
 .upcoming .card-status { color:#edb854; }
 .upcoming .card-status:before { background:#edbc66; }
-@media(min-width:1800px) { .event-collection { max-width:1900px; } }
 @media(max-width:1100px) { .event-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .collection-card h2 { font-size:1.3rem; } }
 @media(max-width:700px) { .event-page { padding:110px 0 48px; } .event-collection { width:calc(100% - 32px); } .event-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; } .collection-card-body { padding:16px 14px; } .collection-card h2 { font-size:1.15rem; } .event-badge { top:10px; left:10px; font-size:.625rem; padding:5px 10px; } }
-@media(max-width:480px) { .event-grid { grid-template-columns:1fr; gap:24px; } .collection-card-body { padding:24px 20px; } .collection-card h2 { font-size:1.5rem; } .card-facts { font-size:1rem; } .card-performer { font-size:1rem; } .card-status { font-size:.9375rem; } .event-badge { top:14px; left:14px; font-size:.75rem; padding:7px 13px; } }
+@media(max-width:480px) { .event-grid { grid-template-columns:1fr; gap:24px; } .collection-card-body { padding:18px 16px; } .collection-card h2 { font-size:1.5rem; } .card-facts { font-size:1rem; } .card-performer { font-size:1rem; } .card-status { font-size:.9375rem; } .event-badge { top:14px; left:14px; font-size:.75rem; padding:7px 13px; } }
 @media(prefers-reduced-motion:reduce) { .collection-card { transition:none; } .collection-card:hover { transform:none; } }
 </style></head><body><header class="top">
 <div class="wrap">
@@ -666,7 +675,12 @@ textarea { min-height:98px; }
     </button>
 <nav class="nav" id="nav"><a href="index.html">Home</a><a href="food-drinks.html">Food &amp; drinks</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html" aria-current="page">Event</a><a href="contact.html">Contact</a><a class="btn" href="contact.html#reserve">Reserve a table</a></nav>
 </div>
-</header><main id="main" class="event-page"><section class="event-collection" aria-labelledby="collection-title"><header class="collection-heading"><h1 id="collection-title">Explore our events</h1><p>05 events</p></header><div class="event-grid"><article class="collection-card upcoming"><div class="card-poster"><div class="poster-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>Poster coming soon</span></div><span class="event-badge">Upcoming</span></div><div class="collection-card-body"><p class="event-number">Event / 01</p><h2>Ritmo di Notte 4</h2><p class="card-performer">Coming soon</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span>Date to be announced</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Outdoor Garden – Melissa’s</span></li></ul><p class="card-status">Stay tuned for updates</p></div></article><article class="collection-card"><div class="card-poster"><img src="images/events/baila-night.jpg" alt="Baila Night – Series 1 event poster" width="1600" height="1600" loading="lazy"/><span class="event-badge">Completed</span></div><div class="collection-card-body"><p class="event-number">Event / 02</p><h2>Baila Night – Series 1</h2><p class="card-performer">Baila Night</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span><time datetime="2026-11-28">28 November 2026</time></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Melissa’s Food Court – Yakkala</span></li></ul><p class="card-status">Successfully completed</p></div></article><article class="collection-card"><div class="card-poster"><img src="images/events/ritmo-di-notte-3.jpg" alt="Ritmo di Notte 3 event poster" width="1600" height="1600" loading="lazy"/><span class="event-badge">Completed</span></div><div class="collection-card-body"><p class="event-number">Event / 03</p><h2>Ritmo di Notte 3</h2><p class="card-performer">The Gallery Band</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span><time datetime="2025-08-20">20 August 2025</time></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Outdoor Garden – Melissa’s</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-3a6 6 0 0 1 12 0v3m3-9a6 6 0 0 1 3 6v3M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg><span>550 attendees</span></li></ul><p class="card-status">Successfully completed</p></div></article><article class="collection-card"><div class="card-poster"><img src="images/events/ritmo-di-notte-2.jpg" alt="Ritmo di Notte 2 event poster" width="1600" height="1600" loading="lazy"/><span class="event-badge">Completed</span></div><div class="collection-card-body"><p class="event-number">Event / 04</p><h2>Ritmo di Notte 2</h2><p class="card-performer">Yaka Crew Band</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span><time datetime="2024-12-20">20 December 2024</time></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Outdoor Garden – Melissa’s</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-3a6 6 0 0 1 12 0v3m3-9a6 6 0 0 1 3 6v3M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg><span>500 attendees</span></li></ul><p class="card-status">Successfully completed</p></div></article><article class="collection-card"><div class="card-poster"><img src="images/events/ritmo-di-notte-1.jpg" alt="Ritmo di Notte 1 event poster" width="1600" height="1600" loading="lazy"/><span class="event-badge">Completed</span></div><div class="collection-card-body"><p class="event-number">Event / 05</p><h2>Ritmo di Notte 1</h2><p class="card-performer">Avatar Band</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span><time datetime="2024-10-04">04 October 2024</time></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Outdoor Garden – Melissa’s</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-3a6 6 0 0 1 12 0v3m3-9a6 6 0 0 1 3 6v3M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg><span>600 attendees</span></li></ul><p class="card-status">Successfully completed</p></div></article></div></section></main><footer class="site-footer" id="contact" aria-label="Website footer">
+</header><main id="main" class="event-page">
+<section class="upcoming-banner" aria-label="Featured upcoming event">
+<img id="upcoming-banner-image" alt="" fetchpriority="high" hidden/>
+<div class="upcoming-banner-placeholder" id="upcoming-banner-placeholder"><p>Upcoming event</p><h1 id="upcoming-banner-title">Ritmo di Notte 4</h1><span>Poster coming soon · Stay tuned</span></div>
+</section>
+<section class="event-collection" aria-label="Events"><div class="event-grid"><article class="collection-card upcoming"><div class="card-poster"><div class="poster-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg><span>Poster coming soon</span></div><span class="event-badge">Upcoming</span></div><div class="collection-card-body"><p class="event-number">Event / 01</p><h2>Ritmo di Notte 4</h2><p class="card-performer">Coming soon</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span>Date to be announced</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Outdoor Garden – Melissa’s</span></li></ul><p class="card-status">Stay tuned for updates</p></div></article><article class="collection-card"><div class="card-poster"><img src="images/events/baila-night.jpg" alt="Baila Night – Series 1 event poster" width="1600" height="1600" loading="lazy"/><span class="event-badge">Completed</span></div><div class="collection-card-body"><p class="event-number">Event / 02</p><h2>Baila Night – Series 1</h2><p class="card-performer">Baila Night</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span><time datetime="2026-11-28">28 November 2026</time></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Melissa’s Food Court – Yakkala</span></li></ul><p class="card-status">Successfully completed</p></div></article><article class="collection-card"><div class="card-poster"><img src="images/events/ritmo-di-notte-3.jpg" alt="Ritmo di Notte 3 event poster" width="1600" height="1600" loading="lazy"/><span class="event-badge">Completed</span></div><div class="collection-card-body"><p class="event-number">Event / 03</p><h2>Ritmo di Notte 3</h2><p class="card-performer">The Gallery Band</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span><time datetime="2026-08-20">20 August 2026</time></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Outdoor Garden – Melissa’s</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-3a6 6 0 0 1 12 0v3m3-9a6 6 0 0 1 3 6v3M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg><span>550 attendees</span></li></ul><p class="card-status">Successfully completed</p></div></article><article class="collection-card"><div class="card-poster"><img src="images/events/ritmo-di-notte-2.jpg" alt="Ritmo di Notte 2 event poster" width="1600" height="1600" loading="lazy"/><span class="event-badge">Completed</span></div><div class="collection-card-body"><p class="event-number">Event / 04</p><h2>Ritmo di Notte 2</h2><p class="card-performer">Yaka Crew Band</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span><time datetime="2024-12-20">20 December 2024</time></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Outdoor Garden – Melissa’s</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-3a6 6 0 0 1 12 0v3m3-9a6 6 0 0 1 3 6v3M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg><span>500 attendees</span></li></ul><p class="card-status">Successfully completed</p></div></article><article class="collection-card"><div class="card-poster"><img src="images/events/ritmo-di-notte-1.jpg" alt="Ritmo di Notte 1 event poster" width="1600" height="1600" loading="lazy"/><span class="event-badge">Completed</span></div><div class="collection-card-body"><p class="event-number">Event / 05</p><h2>Ritmo di Notte 1</h2><p class="card-performer">Avatar Band</p><ul class="card-facts"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span><time datetime="2024-10-04">04 October 2024</time></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Outdoor Garden – Melissa’s</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21v-3a6 6 0 0 1 12 0v3m3-9a6 6 0 0 1 3 6v3M16 3a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/></svg><span>600 attendees</span></li></ul><p class="card-status">Successfully completed</p></div></article></div></section></main><footer class="site-footer" id="contact" aria-label="Website footer">
 <div class="wrap">
 <div class="footer-grid">
 <div class="footer-intro">
@@ -721,4 +735,51 @@ if (nav && toggle) {
   }));
 }</script>
 
+<script>
+(() => {
+  const grid = document.querySelector('.event-grid');
+  const banner = document.querySelector('.upcoming-banner');
+  const image = document.getElementById('upcoming-banner-image');
+  const placeholder = document.getElementById('upcoming-banner-placeholder');
+  const title = document.getElementById('upcoming-banner-title');
+  if (!grid || !banner) return;
+
+  function syncUpcomingBanner() {
+    const event = grid.querySelector('.collection-card.upcoming');
+    banner.hidden = !event;
+    if (!event) return;
+    const name = event.querySelector('h2')?.textContent.trim() || 'Upcoming event';
+    const poster = event.querySelector('.card-poster img');
+    const source = poster?.getAttribute('src');
+    title.textContent = name;
+    banner.setAttribute('aria-label', name + ' — upcoming event');
+    if (!source) {
+      image.hidden = true;
+      image.removeAttribute('src');
+      placeholder.hidden = false;
+      return;
+    }
+    image.alt = poster.alt || name + ' event poster';
+    if (image.getAttribute('src') !== source) {
+      image.hidden = true;
+      placeholder.hidden = false;
+      image.src = source;
+    }
+  }
+  image.addEventListener('load', () => {
+    image.hidden = false;
+    placeholder.hidden = true;
+  });
+  image.addEventListener('error', () => {
+    image.hidden = true;
+    placeholder.hidden = false;
+  });
+  syncUpcomingBanner();
+  // Keep the banner in sync when upcoming cards or their posters change.
+  new MutationObserver(syncUpcomingBanner).observe(grid, {
+    childList: true, subtree: true, characterData: true,
+    attributes: true, attributeFilter: ['src', 'alt', 'class']
+  });
+})();
+</script>
 </body></html>
