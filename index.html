@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#0c0b0b" name="theme-color"/><meta content="Melissa's Food Court in Yakkala: Crafting memories, uniting hearts!" name="description"/><title>Melissa's Food Court | Yakkala</title><style>
-   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');
 
 :root {
   --bg:#0c0b0b;
@@ -789,7 +789,7 @@ textarea { min-height:98px; }
 }
 
 /* Center the home cover message on desktop and mobile. */
-#home .hero-content { margin-left:auto; margin-right:auto; text-align:center; }
+#home .hero-content { margin-left:auto; margin-right:auto; text-align:center; transform:translateY(30px); }
 #home .hero-content h1,
 #home .hero-content > p { margin-left:auto; margin-right:auto; }
 #home .hero-content .actions { justify-content:center; margin-left:auto; margin-right:auto; }
@@ -804,6 +804,14 @@ textarea { min-height:98px; }
 
 /* Softer corners on the two home cover buttons. */
 #home .hero-content .actions .btn { border-radius:10px; }
+
+
+/* Refined serif typography for the home headline and introduction. */
+#home .hero-content h1,
+#home .hero-content > p { font-family:'Cormorant Garamond','Times New Roman',serif; }
+#home .hero-content h1 { font-weight:400; letter-spacing:-.025em; line-height:1.12; }
+#home .hero-content h1 em { font-weight:400; }
+#home .hero-content > p { font-size:clamp(1.2rem,2vw,1.55rem); font-weight:400; line-height:1.55; }
 
 </style></head><body><header class="top">
 <div class="wrap">
