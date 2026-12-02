@@ -787,6 +787,24 @@ textarea { min-height:98px; }
   box-shadow:none;
   transform:none;
 }
+
+/* Center the home cover message on desktop and mobile. */
+#home .hero-content { margin-left:auto; margin-right:auto; text-align:center; }
+#home .hero-content h1,
+#home .hero-content > p { margin-left:auto; margin-right:auto; }
+#home .hero-content .actions { justify-content:center; margin-left:auto; margin-right:auto; }
+#home .hero-content .hero-note { justify-content:center; margin-left:auto; margin-right:auto; }
+
+
+/* Keep the headline in two lines across screen sizes. */
+#home .hero-content { width:min(1000px,calc(100% - 40px)); max-width:1000px; }
+#home .hero-content h1 { font-size:clamp(1.25rem,6vw,4.5rem); }
+#home .hero-heading-line { display:block; white-space:nowrap; }
+
+
+/* Softer corners on the two home cover buttons. */
+#home .hero-content .actions .btn { border-radius:10px; }
+
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
@@ -800,13 +818,13 @@ textarea { min-height:98px; }
 </header><main id="home"><section class="hero">
 <video aria-label="Melissa’s Food Court atmosphere" autoplay="" class="hero-video" loop="" muted="" playsinline="" poster="images/melissas_video_info.mp4" preload="metadata" src="images/melissas_video_info.mp4"></video>
 <div class="wrap hero-content">
-<h1>Good food.<br/>Great <em>vibes.</em><br/>Best memories.</h1>
-<p>Wood-fired pizza, a world of flavours, live music and space to celebrate. Bring your people and make the night yours.</p>
+<h1><span class="hero-heading-line">Good food. Great <em>vibes.</em></span><span class="hero-heading-line">Best memories.</span></h1>
+<p>An ambience that evokes the emotions of dining</p>
 <div class="actions">
 <a class="btn" href="contact.html#reserve">Book your table</a>
-<a class="btn outline" href="food-drinks.html">Explore the food</a>
+<a class="btn outline" href="food-drinks.html">See menu</a>
 </div>
-<ul class="hero-note" aria-label="Available services"><li>Dine in</li><li>Takeaway</li><li>Delivery</li><li>BYOB</li></ul>
+
 </div>
 </section><section class="home-dining" id="home-dining" aria-labelledby="dining-title">
 <div class="wrap dining-layout">
