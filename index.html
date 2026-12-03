@@ -813,6 +813,22 @@ textarea { min-height:98px; }
 #home .hero-content h1 em { font-weight:400; }
 #home .hero-content > p { font-size:clamp(1.2rem,2vw,1.55rem); font-weight:400; line-height:1.55; }
 
+
+/* Location and services below the cover buttons. */
+#home .hero-visit { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:48px; color:#d0cec2; font-family:'DM Sans',sans-serif; font-size:.8125rem; line-height:1.7; letter-spacing:.1em; text-transform:uppercase; }
+#home .hero-visit-services { position:relative; top:107px; display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:18px; margin:0 0 0 auto; padding:0; list-style:none; color:#d8aa61; font-size:.75rem; letter-spacing:.08em; }
+#home .hero-visit-services li+li { padding-left:18px; border-left:1px solid #b5956870; }
+@media(max-width:760px) {
+ #home .hero-visit { flex-direction:column; justify-content:center; gap:18px; margin-top:36px; font-size:.75rem; }
+ #home .hero-visit-services { gap:12px; }
+ #home .hero-visit-services li+li { padding-left:12px; }
+}
+
+
+@media(min-width:1100px) {
+  #home .hero-visit-services { left:120px; }
+}
+
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
@@ -831,6 +847,10 @@ textarea { min-height:98px; }
 <div class="actions">
 <a class="btn" href="contact.html#reserve">Book your table</a>
 <a class="btn outline" href="food-drinks.html">See menu</a>
+</div>
+<div class="hero-visit" aria-label="Location and dining options">
+
+<ul class="hero-visit-services" aria-label="Available services"><li>Dine in</li><li>Takeaway</li><li>Delivery</li><li>BYOB</li></ul>
 </div>
 
 </div>
