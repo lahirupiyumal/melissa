@@ -867,14 +867,14 @@ textarea { min-height:98px; }
 
 
 /* Food & drinks collection on the home page. */
-#home .home-cuisines { padding:72px 0 80px; background:linear-gradient(180deg,#121212,#191612 65%,#111110); border-block:1px solid #b5956824; }
+#home .home-cuisines { padding:72px 0 80px; background:var(--bg); }
 #home .home-cuisines-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:28px; margin-bottom:32px; }
 #home .home-cuisines-kicker { margin:0 0 12px; color:#d0ac79; font-size:.8125rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; }
 #home .home-cuisines h2 { font:500 clamp(2rem,3.5vw,3rem)/1.2 'Playfair Display',serif; letter-spacing:-.035em; max-width:690px; margin:0; }
 #home .home-cuisines-menu { display:inline-flex; flex-shrink:0; padding:10px 20px; border:1px solid #b5956870; border-radius:6px; color:#dfc49f; background:#b595680b; font-size:.875rem; font-weight:600; }
 #home .home-cuisines-menu:hover { background:#b595681c; border-color:#b59568; }
 #home .home-cuisine-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
-#home .home-cuisine-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #54483b; border-radius:16px; background:#201c19; transition:transform .2s,border-color .2s; }
+#home .home-cuisine-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #b5956840; border-radius:16px; background:var(--panel); transition:transform .2s,border-color .2s; }
 #home .home-cuisine-card:hover { transform:translateY(-4px); border-color:#d0ac79; }
 #home .home-cuisine-card:focus-visible,#home .home-cuisines-menu:focus-visible { outline:2px solid #e0ad66; outline-offset:4px; }
 #home .home-cuisine-card img { display:block; width:100%; height:220px; object-fit:cover; }
