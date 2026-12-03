@@ -865,6 +865,28 @@ textarea { min-height:98px; }
 }
 @media(max-width:360px) { #home .dining-redesign .dining-copy { padding:24px 20px; } }
 
+
+/* Food & drinks collection on the home page. */
+#home .home-cuisines { padding:72px 0 80px; background:linear-gradient(180deg,#121212,#191612 65%,#111110); border-block:1px solid #b5956824; }
+#home .home-cuisines-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:28px; margin-bottom:32px; }
+#home .home-cuisines-kicker { margin:0 0 12px; color:#d0ac79; font-size:.8125rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; }
+#home .home-cuisines h2 { font:500 clamp(2rem,3.5vw,3rem)/1.2 'Playfair Display',serif; letter-spacing:-.035em; max-width:690px; margin:0; }
+#home .home-cuisines-menu { display:inline-flex; flex-shrink:0; padding:10px 20px; border:1px solid #b5956870; border-radius:6px; color:#dfc49f; background:#b595680b; font-size:.875rem; font-weight:600; }
+#home .home-cuisines-menu:hover { background:#b595681c; border-color:#b59568; }
+#home .home-cuisine-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+#home .home-cuisine-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #54483b; border-radius:16px; background:#201c19; transition:transform .2s,border-color .2s; }
+#home .home-cuisine-card:hover { transform:translateY(-4px); border-color:#d0ac79; }
+#home .home-cuisine-card:focus-visible,#home .home-cuisines-menu:focus-visible { outline:2px solid #e0ad66; outline-offset:4px; }
+#home .home-cuisine-card img { display:block; width:100%; height:220px; object-fit:cover; }
+#home .home-cuisine-copy { padding:23px 22px 26px; flex:1; }
+#home .home-cuisine-copy h3 { margin:0 0 12px; font:500 1.65rem/1.2 'Playfair Display',serif; letter-spacing:-.025em; }
+#home .home-cuisine-copy p { margin:0; color:#bab6ad; font-size:.9375rem; line-height:1.75; }
+#home .home-cuisine-card.indian img { object-position:center 65%; }
+@media(max-width:1000px) { #home .home-cuisine-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #home .home-cuisine-card img { height:240px; } }
+@media(max-width:600px) { #home .home-cuisines { padding:48px 0; } #home .home-cuisines-heading { align-items:flex-start; flex-direction:column; gap:20px; } #home .home-cuisine-grid { gap:16px; } #home .home-cuisine-card img { height:180px; } #home .home-cuisine-copy { padding:20px 16px; } #home .home-cuisine-copy h3 { font-size:1.4rem; } }
+@media(max-width:480px) { #home .home-cuisine-grid { grid-template-columns:1fr; } #home .home-cuisine-card img { height:auto; aspect-ratio:4 / 3; } #home .home-cuisine-copy { padding:22px; } #home .home-cuisine-copy h3 { font-size:1.65rem; } }
+@media(prefers-reduced-motion:reduce) { #home .home-cuisine-card { transition:none; } #home .home-cuisine-card:hover { transform:none; } }
+
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
@@ -890,26 +912,14 @@ textarea { min-height:98px; }
 </div>
 
 </div>
-</section><section class="home-dining dining-redesign" id="home-dining" aria-labelledby="dining-title">
-<div class="wrap dining-layout">
-<figure class="dining-photo">
-<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Golden pizza with tomatoes and herbs on a wooden board" loading="lazy" width="1200" height="1200"/>
-<figcaption>For the love of good food.</figcaption>
-</figure>
-<div class="dining-copy">
-<p class="dining-kicker">Something for every craving</p>
-<h2 id="dining-title">Many flavours.<br/>One <em>happy table.</em></h2>
-<p class="dining-description">From Italian favourites to the comfort of Sri Lankan food, find a little of what you love and something new to share.</p>
-<dl class="dining-list">
-<div><dt>Italian</dt><dd>Wood-fired pizza &amp; pasta</dd></div>
-<div><dt>Sri Lankan</dt><dd>Local favourites &amp; kottu</dd></div>
-<div><dt>Indian</dt><dd>Rich spices &amp; comforting flavours</dd></div>
-<div><dt>Mexican</dt><dd>Bold flavours &amp; colourful choices</dd></div>
-</dl>
-<a class="dining-button" href="food-drinks.html">Discover food &amp; drinks</a>
-</div>
-</div>
-</section>
+</section><section class="home-cuisines" id="home-cuisines" aria-label="Food and drinks"><div class="wrap">
+
+<div class="home-cuisine-grid">
+<a class="home-cuisine-card" href="menu.html#menu-rice-and-curry"><img alt="Sri Lankan cuisine" data-image-key="srilankan" loading="lazy" src="images/istockphoto-541603774-612x612.jpg"/><div class="home-cuisine-copy"><h3>Sri Lankan</h3><p>Local favourites, rice dishes, kottu and food made for sharing.</p></div></a>
+<a class="home-cuisine-card" href="menu.html#menu-pizza-italiana"><img alt="Wood-fired Italian pizza" data-image-key="italian" loading="lazy" src="images/pizza_pastaa.png"/><div class="home-cuisine-copy"><h3>Italian</h3><p>Wood-fired pizza, pasta and comforting Italian favourites.</p></div></a>
+<a class="home-cuisine-card indian" href="menu.html#menu-indian-items"><img alt="Indian cuisine" data-image-key="indian" loading="lazy" src="images/indian_foods.jpeg"/><div class="home-cuisine-copy"><h3>Indian</h3><p>Rich spices and satisfying dishes for every appetite.</p></div></a>
+<a class="home-cuisine-card" href="menu.html#menu-mexican-cuisine"><img alt="Mexican cuisine" data-image-key="mexican" loading="lazy" src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800&amp;q=85"/><div class="home-cuisine-copy"><h3>Mexican</h3><p>Bold flavours and colourful choices to enjoy together.</p></div></a>
+</div></div></section>
 <section class="home-booking" id="home-booking" aria-labelledby="booking-title">
 <div class="wrap booking-content">
 <p class="booking-kicker">Your table is waiting</p>
