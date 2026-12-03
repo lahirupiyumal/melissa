@@ -246,6 +246,21 @@ main { background:linear-gradient(180deg,#121212,#191612 55%,#111110); }
 #menu-content { padding-top:88px; }
 @media(max-width:760px) { #menu-content { padding-top:72px; } }
 
+
+/* A balanced category selector with a clear selected state. */
+.menu-toolbar { border-top:1px solid #b595682b; border-bottom:1px solid #b595682b; background:#11100ff5; }
+.menu-toolbar .toolbar-layout { display:flex; flex-direction:row; align-items:center; justify-content:center; padding-block:18px; }
+.menu-toolbar .menu-filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; width:min(800px,100%); padding:6px; border:1px solid #b595683b; border-radius:12px; background:#1c1915; box-shadow:inset 0 1px 0 #ffffff04,0 6px 20px #0002; overflow:visible; }
+.menu-toolbar .menu-filters button { position:relative; display:flex; align-items:center; justify-content:center; min-height:46px; padding:10px 16px; border:1px solid transparent; border-radius:7px; color:#bdb5a8; background:transparent; font-size:.875rem; font-weight:500; line-height:1.4; transition:color .2s,background .2s,border-color .2s; }
+.menu-toolbar .menu-filters button:hover { color:#f5e8d3; background:#b5956812; }
+.menu-toolbar .menu-filters button[aria-pressed="true"] { color:#251b10; border-color:#d0ac79; background:linear-gradient(135deg,#e3c696,#c6a16a); box-shadow:0 2px 7px #0003; font-weight:700; }
+.menu-toolbar .menu-filters button:focus-visible { outline:2px solid #e0ad66; outline-offset:2px; z-index:1; }
+@media(max-width:600px) {
+ .menu-toolbar .toolbar-layout { padding-block:12px; }
+ .menu-toolbar .menu-filters { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:5px; border-radius:10px; }
+ .menu-toolbar .menu-filters button { min-height:42px; padding:10px 8px; font-size:.8125rem; border-radius:6px; }
+}
+
 </style>
 </head>
 <body id="top">
