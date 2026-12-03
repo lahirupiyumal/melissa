@@ -866,25 +866,36 @@ textarea { min-height:98px; }
 
 
 /* Food & drinks collection on the home page. */
-#home .home-cuisines { padding:72px 0 80px; background:var(--bg); }
-#home .home-cuisines-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:28px; margin-bottom:32px; }
-#home .home-cuisines-kicker { margin:0 0 12px; color:#d0ac79; font-size:.8125rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; }
-#home .home-cuisines h2 { font:500 clamp(2rem,3.5vw,3rem)/1.2 'Playfair Display',serif; letter-spacing:-.035em; max-width:690px; margin:0; }
-#home .home-cuisines-menu { display:inline-flex; flex-shrink:0; padding:10px 20px; border:1px solid #b5956870; border-radius:6px; color:#dfc49f; background:#b595680b; font-size:.875rem; font-weight:600; }
-#home .home-cuisines-menu:hover { background:#b595681c; border-color:#b59568; }
-#home .home-cuisine-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
-#home .home-cuisine-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #b5956840; border-radius:16px; background:var(--panel); transition:transform .2s,border-color .2s; }
-#home .home-cuisine-card:hover { transform:translateY(-4px); border-color:#d0ac79; }
-#home .home-cuisine-card:focus-visible,#home .home-cuisines-menu:focus-visible { outline:2px solid #e0ad66; outline-offset:4px; }
-#home .home-cuisine-card img { display:block; width:100%; height:220px; object-fit:cover; }
-#home .home-cuisine-copy { padding:23px 22px 26px; flex:1; }
-#home .home-cuisine-copy h3 { margin:0 0 12px; font:500 1.65rem/1.2 'Playfair Display',serif; letter-spacing:-.025em; }
-#home .home-cuisine-copy p { margin:0; color:#bab6ad; font-size:.9375rem; line-height:1.75; }
+#home .home-cuisines { padding:clamp(56px,7vw,96px) 0; background:var(--bg); }
+#home .home-cuisines-heading { display:flex; align-items:flex-end; justify-content:center; gap:40px; margin-bottom:40px; text-align:center; }
+#home .home-cuisines-kicker { display:flex; justify-content:center; align-items:center; gap:12px; margin:0 0 18px; color:#d0ac79; font-size:.7rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; }
+#home .home-cuisines-kicker::before { content:''; width:32px; height:1px; background:#b59568; }
+#home .home-cuisines h2 { max-width:600px; margin:0; font:500 clamp(2rem,3.6vw,3.15rem)/1.15 'Playfair Display',serif; letter-spacing:-.035em; color:#faf5ec; }
+#home .home-cuisines h2 em { color:#d0ac79; font-weight:400; }
+#home .home-cuisines-intro { max-width:310px; }
+#home .home-cuisines-intro p { margin:0 0 18px; color:var(--muted); font-size:.9rem; line-height:1.75; }
+#home .home-cuisines-menu { display:inline-flex; align-items:center; gap:22px; padding:0 0 8px; border-bottom:1px solid #b5956870; color:#dfc49f; font-size:.8125rem; font-weight:600; transition:border-color .2s,color .2s; }
+#home .home-cuisines-menu:hover { border-color:#dfc49f; color:#faf5ec; }
+#home .home-cuisine-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+#home .home-cuisine-card { display:grid; grid-template-columns:43% minmax(0,1fr); min-width:0; overflow:hidden; border:1px solid #b5956829; border-radius:12px; background:#121413; transition:border-color .25s,background .25s; }
+#home .cuisine-photo { position:relative; display:block; min-height:282px; overflow:hidden; background:var(--panel); }
+#home .cuisine-photo::after { content:''; position:absolute; inset:0; border-right:1px solid #ffffff08; pointer-events:none; }
+#home .home-cuisine-card img { display:block; width:100%; height:100%; position:absolute; inset:0; object-fit:cover; transition:transform .6s; }
+#home .home-cuisine-card:hover { border-color:#b5956880; background:#181b18; }
+#home .home-cuisine-card:hover img { transform:scale(1.05); }
+#home .home-cuisine-card:focus-visible,#home .home-cuisines-menu:focus-visible { outline:2px solid #e0ad66; outline-offset:5px; }
+#home .home-cuisine-copy { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:26px; }
+#home .cuisine-label { margin-bottom:18px; color:#bca17a; font-size:.625rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+#home .home-cuisine-copy h3 { margin:0 0 12px; color:#faf5ec; font:500 clamp(1.5rem,2.2vw,2rem)/1.2 'Playfair Display',serif; letter-spacing:-.025em; }
+#home .home-cuisine-copy p { margin:0 0 24px; color:#bab6ad; font-size:.85rem; line-height:1.75; }
+#home .cuisine-explore { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; margin-top:auto; padding-top:16px; border-top:1px solid #b5956829; color:#dfc49f; font-size:.75rem; font-weight:500; }
+#home .cuisine-explore span { display:grid; place-items:center; width:28px; height:28px; border:1px solid #b5956845; border-radius:50%; font-size:1rem; transition:background .25s,color .25s; }
+#home .home-cuisine-card:hover .cuisine-explore span { background:#d0ac79; color:#121413; }
 #home .home-cuisine-card.indian img { object-position:center 65%; }
-@media(max-width:1000px) { #home .home-cuisine-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #home .home-cuisine-card img { height:240px; } }
-@media(max-width:600px) { #home .home-cuisines { padding:48px 0; } #home .home-cuisines-heading { align-items:flex-start; flex-direction:column; gap:20px; } #home .home-cuisine-grid { gap:16px; } #home .home-cuisine-card img { height:180px; } #home .home-cuisine-copy { padding:20px 16px; } #home .home-cuisine-copy h3 { font-size:1.4rem; } }
-@media(max-width:480px) { #home .home-cuisine-grid { grid-template-columns:1fr; } #home .home-cuisine-card img { height:auto; aspect-ratio:4 / 3; } #home .home-cuisine-copy { padding:22px; } #home .home-cuisine-copy h3 { font-size:1.65rem; } }
-@media(prefers-reduced-motion:reduce) { #home .home-cuisine-card { transition:none; } #home .home-cuisine-card:hover { transform:none; } }
+@media(max-width:1050px) and (min-width:701px) { #home .home-cuisine-card { grid-template-columns:1fr; } #home .cuisine-photo { min-height:0; aspect-ratio:16/10; } #home .home-cuisine-copy { padding:26px; } #home .home-cuisine-copy p { min-height:3.5em; } }
+@media(max-width:700px) { #home .home-cuisines-heading { align-items:center; flex-direction:column; gap:24px; margin-bottom:28px; } #home .home-cuisines-intro { max-width:440px; } #home .home-cuisine-grid { grid-template-columns:1fr; gap:18px; } #home .home-cuisine-copy { padding:24px; } #home .cuisine-photo { min-height:260px; } }
+@media(max-width:400px) { #home .home-cuisine-card { grid-template-columns:1fr; } #home .cuisine-photo { min-height:0; aspect-ratio:16/10; } }
+@media(prefers-reduced-motion:reduce) { #home .home-cuisine-card,#home .home-cuisine-card img,#home .cuisine-explore span,#home .home-cuisines-menu { transition:none; } #home .home-cuisine-card:hover img { transform:none; } }
 
 
 /* Private dining feature */
@@ -929,13 +940,14 @@ textarea { min-height:98px; }
 </div>
 
 </div>
-</section><section class="home-cuisines" id="home-cuisines" aria-label="Food and drinks"><div class="wrap">
+</section><section class="home-cuisines" id="home-cuisines" aria-labelledby="cuisines-title"><div class="wrap">
+<div class="home-cuisines-heading"><div><h2 id="cuisines-title">Explore Our Cuisines</h2></div></div>
 
 <div class="home-cuisine-grid">
-<a class="home-cuisine-card" href="menu.html#menu-rice-and-curry"><img alt="Sri Lankan cuisine" data-image-key="srilankan" loading="lazy" src="images/istockphoto-541603774-612x612.jpg"/><div class="home-cuisine-copy"><h3>Sri Lankan</h3><p>Local favourites, rice dishes, kottu and food made for sharing.</p></div></a>
-<a class="home-cuisine-card" href="menu.html#menu-pizza-italiana"><img alt="Wood-fired Italian pizza" data-image-key="italian" loading="lazy" src="images/pizza_pastaa.png"/><div class="home-cuisine-copy"><h3>Italian</h3><p>Wood-fired pizza, pasta and comforting Italian favourites.</p></div></a>
-<a class="home-cuisine-card indian" href="menu.html#menu-indian-items"><img alt="Indian cuisine" data-image-key="indian" loading="lazy" src="images/indian_foods.jpeg"/><div class="home-cuisine-copy"><h3>Indian</h3><p>Rich spices and satisfying dishes for every appetite.</p></div></a>
-<a class="home-cuisine-card" href="menu.html#menu-mexican-cuisine"><img alt="Mexican cuisine" data-image-key="mexican" loading="lazy" src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800&amp;q=85"/><div class="home-cuisine-copy"><h3>Mexican</h3><p>Bold flavours and colourful choices to enjoy together.</p></div></a>
+<a class="home-cuisine-card" href="menu.html#menu-rice-and-curry"><span class="cuisine-photo"><img alt="Sri Lankan cuisine" data-image-key="srilankan" loading="lazy" src="images/food/rice-dishes.jpg"/></span><div class="home-cuisine-copy"><span class="cuisine-label">01 / Local favourites</span><h3>Sri Lankan</h3><p>Local favourites, rice dishes, kottu and food made for sharing.</p><span class="cuisine-explore">Explore cuisine <span aria-hidden="true">↗</span></span></div></a>
+<a class="home-cuisine-card" href="menu.html#menu-pizza-italiana"><span class="cuisine-photo"><img alt="Wood-fired Italian pizza" data-image-key="italian" loading="lazy" src="images/experience/wood-fired-pizza.png"/></span><div class="home-cuisine-copy"><span class="cuisine-label">02 / From the wood fire</span><h3>Italian</h3><p>Wood-fired pizza, pasta and comforting Italian favourites.</p><span class="cuisine-explore">Explore cuisine <span aria-hidden="true">↗</span></span></div></a>
+<a class="home-cuisine-card indian" href="menu.html#menu-indian-items"><span class="cuisine-photo"><img alt="Indian cuisine" data-image-key="indian" loading="lazy" src="images/food/indian-cuisine.jpg"/></span><div class="home-cuisine-copy"><span class="cuisine-label">03 / Spice & tradition</span><h3>Indian</h3><p>Rich spices and satisfying dishes for every appetite.</p><span class="cuisine-explore">Explore cuisine <span aria-hidden="true">↗</span></span></div></a>
+<a class="home-cuisine-card" href="menu.html#menu-mexican-cuisine"><span class="cuisine-photo"><img alt="Mexican cuisine" data-image-key="mexican" loading="lazy" src="images/food/mexican-cuisine.jpg"/></span><div class="home-cuisine-copy"><span class="cuisine-label">04 / Bold & vibrant</span><h3>Mexican</h3><p>Bold flavours and colourful choices to enjoy together.</p><span class="cuisine-explore">Explore cuisine <span aria-hidden="true">↗</span></span></div></a>
 </div></div></section>
 <section class="private-dining" id="private-dining" aria-labelledby="private-dining-title">
 <div class="wrap private-dining-layout">
