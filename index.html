@@ -829,6 +829,42 @@ textarea { min-height:98px; }
   #home .hero-visit-services { left:120px; }
 }
 
+
+/* A focused dining feature with a framed photo and a concise cuisine menu. */
+#home .home-dining.dining-redesign { padding:80px 0; background:radial-gradient(ellipse at 15% 45%,#a7804612,transparent 65%),#0d100d; }
+#home .dining-redesign .dining-layout { grid-template-columns: .95fr 1.05fr; gap:0; align-items:stretch; border:1px solid #b5956840; border-radius:12px; overflow:hidden; background:#181c15; box-shadow:0 24px 60px #0003; }
+#home .dining-redesign .dining-photo { border-radius:0; min-width:0; background:#272016; }
+#home .dining-redesign .dining-photo img { width:100%; height:100%; min-height:520px; object-fit:cover; object-position:center; }
+#home .dining-redesign .dining-photo figcaption { inset:auto 0 0; padding:65px 28px 26px; background:linear-gradient(transparent,#080b08e8); font-weight:500; font-size:.875rem; color:#f1dfbf; letter-spacing:.03em; }
+#home .dining-redesign .dining-copy { align-self:center; padding:clamp(28px,4vw,52px); min-width:0; }
+#home .dining-redesign .dining-kicker { display:flex; align-items:center; gap:10px; margin:0 0 18px; font-size:.75rem; line-height:1.6; font-weight:500; letter-spacing:.14em; color:#d0ac79; }
+#home .dining-redesign .dining-kicker::before { content:''; width:24px; height:1px; background:currentColor; flex-shrink:0; }
+#home .dining-redesign .dining-copy h2 { margin:0 0 20px; font:400 clamp(2.3rem,4vw,3.7rem)/1.1 'Cormorant Garamond','Playfair Display',serif; letter-spacing:-.03em; color:#f6f0e6; }
+#home .dining-redesign .dining-copy h2 em { color:#d0ac79; font-weight:400; }
+#home .dining-redesign .dining-description { color:#b9bcaf; font-size:1rem; line-height:1.8; margin:0; }
+#home .dining-redesign .dining-list { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; margin:26px 0 28px; }
+#home .dining-redesign .dining-list>div { display:block; padding:14px 0; border-top:1px solid #c5a16a30; border-bottom:0; min-width:0; }
+#home .dining-redesign .dining-list dt { font:500 1rem/1.5 'DM Sans',sans-serif; color:#e9e7dc; margin:0 0 5px; }
+#home .dining-redesign .dining-list dd { margin:0; max-width:none; text-align:left; color:#aeb3a3; font-size:.875rem; line-height:1.6; }
+#home .dining-redesign .dining-button { min-height:46px; padding:12px 22px; border-radius:5px; background:#d0ac79; border:1px solid #d0ac79; color:#171b13; font-size:.875rem; font-weight:600; }
+#home .dining-redesign .dining-button:hover { background:#e5c798; border-color:#e5c798; }
+@media(max-width:1000px) {
+ #home .dining-redesign .dining-layout { grid-template-columns: .9fr 1.1fr; }
+ #home .dining-redesign .dining-copy { padding:30px; }
+ #home .dining-redesign .dining-copy h2 { font-size:2.7rem; }
+}
+@media(max-width:720px) {
+ #home .home-dining.dining-redesign { padding:48px 0; }
+ #home .dining-redesign .dining-layout { grid-template-columns:1fr; }
+ #home .dining-redesign .dining-photo img { min-height:0; height:auto; aspect-ratio:4 / 3; }
+ #home .dining-redesign .dining-photo figcaption { padding:50px 24px 20px; }
+ #home .dining-redesign .dining-copy { padding:28px 24px; }
+ #home .dining-redesign .dining-copy h2 { font-size:clamp(2.2rem,8vw,3rem); }
+ #home .dining-redesign .dining-list { gap:0 18px; margin-block:22px 24px; }
+ #home .dining-redesign .dining-button { width:100%; }
+}
+@media(max-width:360px) { #home .dining-redesign .dining-copy { padding:24px 20px; } }
+
 </style></head><body><header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
@@ -854,7 +890,7 @@ textarea { min-height:98px; }
 </div>
 
 </div>
-</section><section class="home-dining" id="home-dining" aria-labelledby="dining-title">
+</section><section class="home-dining dining-redesign" id="home-dining" aria-labelledby="dining-title">
 <div class="wrap dining-layout">
 <figure class="dining-photo">
 <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Golden pizza with tomatoes and herbs on a wooden board" loading="lazy" width="1200" height="1200"/>
