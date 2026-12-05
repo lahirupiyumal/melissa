@@ -1,0 +1,26 @@
+/* Shared home-page navigation for every page. */
+.top { position:absolute; z-index:10; inset:0 0 auto; border-bottom:1px solid #ffffff24; background:linear-gradient(#05050599,#05050518); backdrop-filter:blur(12px); }
+.top .wrap { width:min(1180px,calc(100% - 40px)); margin:auto; height:88px; min-height:0; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.top .brand-logo { display:flex; flex-direction:row; align-items:center; flex:0 0 auto; min-width:0; }
+.top .brand-logo img { display:block; width:auto; height:auto; max-width:175px; max-height:70px; object-fit:contain; }
+.top .nav { display:flex; position:static; margin:0; padding:0; flex-direction:row; align-items:center; gap:clamp(14px,2vw,28px); border:0; background:none; box-shadow:none; font:600 .9rem/1.6 'DM Sans',sans-serif; }
+.top .nav a { position:relative; padding:0; color:#faf5ec; font:inherit; text-decoration:none; transition:color .2s; }
+.top .nav a::after { content:''; position:absolute; left:0; bottom:-8px; width:100%; height:1px; background:#e0ad66; transform:scaleX(0); transform-origin:left; transition:transform .25s; }
+.top .nav a:hover,.top .nav a[aria-current="page"] { color:#e0ad66; }
+.top .nav a:hover::after,.top .nav a[aria-current="page"]::after { transform:scaleX(1); }
+.top .menu-toggle { display:none; width:auto; height:auto; padding:2px 6px; border:0; border-radius:0; background:none; color:#fff; font-size:1.8rem; }
+.top a:focus-visible,.top button:focus-visible { outline:2px solid #e0ad66; outline-offset:5px; }
+@media(min-width:851px) {
+  .top .wrap { width:calc(100% - 64px); }
+  .top .nav { margin-left:auto; margin-right:clamp(16px,3vw,48px); }
+}
+@media(max-width:850px) {
+  .top .menu-toggle { display:block; }
+  .top .nav { display:none; position:absolute; top:88px; left:0; right:0; flex-direction:column; align-items:flex-start; padding:25px 20px; background:#141311f7; backdrop-filter:blur(20px); border:1px solid #34302b; box-shadow:0 20px 40px #0008; }
+  .top .nav.open { display:flex; }
+}
+@media(max-width:760px) {
+  .top .wrap { height:72px; }
+  .top .nav { top:72px; }
+}
+@media(max-width:580px) { .top .brand-logo img { max-width:125px; max-height:52px; } }
