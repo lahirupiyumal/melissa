@@ -916,7 +916,70 @@ textarea { min-height:98px; }
 #home .private-dining-link:hover { background:#b595681c; border-color:#b59568; }
 #home .private-dining-link:focus-visible { outline:2px solid #eee3d2; outline-offset:5px; }
 @media(max-width:760px) { #home .private-dining-layout { grid-template-columns:1fr; } #home .private-dining-photo img { min-height:0; height:auto; aspect-ratio:1/1; } #home .private-dining-copy { padding:0; } }
-</style></head><body><header class="top">
+/* Loading screen and restrained photo reveals. */
+.home-loader { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:#090a0b; transition:opacity .45s ease; }
+.home-loader[hidden] { display:none; }
+.home-loader.is-leaving { opacity:0; pointer-events:none; }
+html.home-loading { overflow:hidden; }
+html.home-loading body > :not(.home-loader):not(script) { visibility:hidden; }
+.home-loader-spinner { width:36px; height:36px; border:2px solid #e0ad6626; border-top-color:#e0ad66; border-radius:50%; animation:home-loader-spin .9s linear infinite; }
+@keyframes home-loader-spin { to { transform:rotate(360deg); } }
+#home .private-dining-celebration { overflow:hidden; }
+#home img.photo-pending { opacity:0; }
+#home img.photo-reveal { animation:home-photo-arrive 1.1s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(var(--photo-order,0) * 110ms); }
+@keyframes home-photo-arrive {
+  from { opacity:0; translate:0 12px; scale:1.045; }
+  to { opacity:1; translate:0 0; scale:1; }
+}
+@media(max-width:700px) {
+  #home img.photo-reveal { animation-duration:.9s; animation-delay:0s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-loader { transition:none; }
+  .home-loader-spinner { animation:none; }
+  #home img.photo-pending { opacity:1; }
+  #home img.photo-reveal { animation:none; }
+}
+</style></head><body>
+<div class="home-loader" id="home-loader" role="status" aria-label="Loading home page" hidden>
+  <span class="home-loader-spinner" aria-hidden="true"></span>
+</div>
+<script>
+(() => {
+  const loader = document.getElementById('home-loader');
+  const root = document.documentElement;
+  const started = performance.now();
+  const previousScrollRestoration = history.scrollRestoration;
+  if (!location.hash) history.scrollRestoration = 'manual';
+  root.classList.add('home-loading');
+  loader.hidden = false;
+  let finished = false;
+  let readyTimer;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(safetyTimer);
+    clearTimeout(readyTimer);
+    if (!location.hash) window.scrollTo({ top:0, left:0, behavior:'instant' });
+    root.classList.remove('home-loading');
+    loader.classList.add('is-leaving');
+    setTimeout(() => {
+      loader.remove();
+      history.scrollRestoration = previousScrollRestoration;
+      document.dispatchEvent(new Event('home-ready'));
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
+  };
+  // Slow media must never prevent access to the page.
+  const safetyTimer = setTimeout(finish, 4000);
+  const ready = () => {
+    if (!finished) readyTimer = setTimeout(finish, Math.max(0, 800 - (performance.now() - started)));
+  };
+  if (document.readyState === 'complete') ready();
+  else window.addEventListener('load', ready, { once:true });
+  window.addEventListener('pageshow', event => { if (event.persisted) finish(); });
+})();
+</script>
+<header class="top">
 <div class="wrap">
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
 <img alt="Melissa's Food Court logo" src="images/melissas logo all white.png"/>
@@ -1012,6 +1075,65 @@ textarea { min-height:98px; }
   </a><script>
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+// Photos reveal once, after decoding and entering the viewport.
+(() => {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  const photos = document.querySelectorAll('#home img');
+  const states = new WeakMap();
+  let homeReady = !document.getElementById('home-loader');
+  const reveal = photo => {
+    const state = states.get(photo);
+    if (!homeReady || state.done || !state.loaded || !state.visible) return;
+    state.done = true;
+    photo.classList.remove('photo-pending');
+    photo.classList.add('photo-reveal');
+  };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      states.get(entry.target).visible = true;
+      reveal(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold:.08, rootMargin:'0px 0px -24px 0px' });
+  photos.forEach((photo, index) => {
+    const state = { loaded:false, visible:false, done:false };
+    states.set(photo, state);
+    photo.style.setProperty('--photo-order', photo.closest('.home-cuisine-card') ? index % 2 : 0);
+    photo.classList.add('photo-pending');
+    const loaded = async () => {
+      if (photo.decode) await photo.decode().catch(() => {});
+      state.loaded = true;
+      reveal(photo);
+    };
+    const failed = () => {
+      state.done = true;
+      photo.classList.remove('photo-pending');
+      observer.unobserve(photo);
+    };
+    photo.addEventListener('load', loaded, { once:true });
+    photo.addEventListener('error', failed, { once:true });
+    photo.addEventListener('animationend', () => photo.classList.remove('photo-reveal'), { once:true });
+    if (photo.complete) {
+      if (photo.naturalWidth > 0) loaded();
+      else { failed(); return; }
+    }
+    observer.observe(photo);
+  });
+  document.addEventListener('home-ready', () => {
+    homeReady = true;
+    photos.forEach(reveal);
+  }, { once:true });
+  motion.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    photos.forEach(photo => {
+      states.get(photo).done = true;
+      photo.classList.remove('photo-pending', 'photo-reveal');
+    });
+  });
+})();
 const nav = document.getElementById('nav');
 const toggle = document.querySelector('.menu-toggle');
 if (nav && toggle) {
