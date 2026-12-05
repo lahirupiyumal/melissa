@@ -938,7 +938,7 @@ html.home-loading body > :not(.home-loader):not(script) { visibility:hidden; }
   #home img.photo-pending { opacity:1; }
   #home img.photo-reveal { animation:none; }
 }
-</style></head><body>
+</style><link rel="stylesheet" href="navigation.css"/></head><body>
 <div class="home-loader" id="home-loader" role="status" aria-label="Loading home page" hidden>
   <span class="home-loader-spinner" aria-hidden="true"></span>
 </div>
@@ -982,10 +982,10 @@ html.home-loading body > :not(.home-loader):not(script) { visibility:hidden; }
 <a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
 <img alt="Melissa's Food Court logo" src="images/melissas logo all white.png"/>
 </a>
-<button aria-expanded="false" aria-label="Open navigation" class="menu-toggle">
+<button aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button" aria-controls="nav">
      ☰
     </button>
-<nav class="nav" id="nav"><a href="index.html" aria-current="page">Home</a><a href="menu.html">Menu</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html">Event</a><a href="contact.html">Contact</a></nav>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="menu.html">Menu</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html">Event</a><a href="contact.html">Contact</a></nav>
 </div>
 </header><main id="home"><section class="hero">
 <video aria-label="Melissa’s Food Court atmosphere" autoplay="" class="hero-video" loop="" muted="" playsinline="" poster="images/melissas_video_info.mp4" preload="metadata" src="images/melissas_video_info.mp4"></video>
