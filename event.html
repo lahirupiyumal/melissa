@@ -544,12 +544,10 @@ textarea { min-height:98px; }
 @media(max-width:580px) { .occasion-heading { display:block; } .occasion-heading p { margin-top:14px; } .occasion-cards { gap:12px; } .occasion-card,.occasion-card img { min-height:225px; height:225px; } .occasion-card-label { padding:14px; font-size:1.08rem; } }
 @media(max-width:410px) { .occasion-cards { grid-template-columns:1fr; } .occasion-card,.occasion-card img { height:245px; } }
 
-/* Give desktop navigation a little more room to the right. */
+/* Align the desktop logo and navigation with the page edges. */
 @media(min-width:851px) {
-  .top .nav {
-    margin-left:auto;
-    transform:translateX(clamp(0px,calc((100vw - 1220px)/2),72px));
-  }
+  .top .wrap { width:calc(100% - 64px); }
+  .top .nav { margin-left:auto; margin-right:clamp(16px,3vw,48px); }
 }
 
 /* Gold outline design for the navigation reservation button. */
@@ -685,7 +683,7 @@ textarea { min-height:98px; }
 <button aria-expanded="false" aria-label="Open navigation" class="menu-toggle">
      ☰
     </button>
-<nav class="nav" id="nav"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html" aria-current="page">Event</a><a href="contact.html">Contact</a><a class="btn" href="contact.html#reserve">Reserve a table</a></nav>
+<nav class="nav" id="nav"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html" aria-current="page">Event</a><a href="contact.html">Contact</a></nav>
 </div>
 </header><main id="main" class="event-page">
 <section class="upcoming-banner" aria-label="Featured upcoming event">

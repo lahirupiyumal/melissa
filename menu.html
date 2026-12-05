@@ -166,7 +166,7 @@ h1 em { color:var(--gold); font-weight:400; }
 .top .nav .btn:hover { background:#b595681c; border-color:#b59568; color:#dfc49f; }
 .top .menu-toggle { display:none; background:none; border:0; width:auto; height:auto; padding:2px 6px; color:#fff; font-size:1.8rem; }
 .menu-intro { padding-top:150px; }
-@media(min-width:851px) { .top .nav { margin-left:auto; transform:translateX(clamp(0px,calc((100vw - 1220px)/2),72px)); } }
+@media(min-width:851px) { .top .wrap { width:calc(100% - 64px); } .top .nav { margin-left:auto; margin-right:clamp(16px,3vw,48px); } }
 @media(min-width:851px) and (max-width:1100px) {
  .top .nav { gap:12px; font-size:.8125rem; }
  .top .nav .btn { padding:10px 14px; }
@@ -273,7 +273,7 @@ main { background:linear-gradient(180deg,#121212,#191612 55%,#111110); }
 <button aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button" aria-controls="nav">
      <span aria-hidden="true">☰</span>
     </button>
-<nav class="nav" id="nav"><a href="index.html">Home</a><a href="menu.html" aria-current="page">Menu</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html">Event</a><a href="contact.html">Contact</a><a class="btn" href="contact.html#reserve">Reserve a table</a></nav>
+<nav class="nav" id="nav"><a href="index.html">Home</a><a href="menu.html" aria-current="page">Menu</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html">Event</a><a href="contact.html">Contact</a></nav>
 </div>
 </header>
 <main id="menu-content">
