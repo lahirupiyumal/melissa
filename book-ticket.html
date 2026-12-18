@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="Request tickets for Ritmo di Notte IV — Believer Live at Melissa’s Food Court on 29 January 2027. Normal and VIP tickets are fully redeemable.">
+  <title>Reserve Tickets · Believer Live | Melissa’s Food Court</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --background: #11100e;
+  --panel: #1c1915;
+  --text: #f6f0e7;
+  --muted: #bcb3a6;
+  --gold: #edbc66;
+  --border: #3e3529;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-bottom: 160px; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 85% 10%, #33251666, transparent 50%), var(--background);
+  color: var(--text);
+  font: 16px/1.6 "DM Sans", system-ui, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.skip-link { position: fixed; top: -100px; left: 16px; z-index: 10; padding: 12px; background: var(--gold); color: var(--background); }
+.skip-link:focus { top: 12px; }
+.booking-layout { max-width: 1160px; margin: auto; padding: 130px 28px 180px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(28px, 5vw, 72px); }
+.event-preview { position: sticky; top: 28px; min-width: 0; }
+.event-poster { display: block; width: 100%; height: auto; border: 1px solid #80612d; border-radius: 18px; }
+.eyebrow { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .17em; margin: 0 0 10px; }
+h1, h3, p { margin-top: 0; }
+h1 { font: 500 clamp(30px, 3vw, 40px)/1.15 Georgia, serif; letter-spacing: -.03em; margin-bottom: 14px; }
+.booking-panel { min-width: 0; }
+.intro { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.redeemable { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; background: #edbc6610; border: 1px solid #edbc6630; border-radius: 6px; color: var(--gold); font-size: 12px; margin-bottom: 28px; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 16px; font-size: 16px; font-weight: 650; }
+.section-number { margin-right: 10px; color: var(--gold); font-size: 11px; letter-spacing: .04em; }
+.ticket { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+.ticket-vip { border-color: #876737; background: linear-gradient(110deg, #2a2116, var(--panel)); }
+.ticket h3 { font-size: 15px; font-weight: 650; margin-bottom: 3px; }
+.vip-tag { display: inline-block; vertical-align: middle; color: var(--gold); font-size: 8px; letter-spacing: .1em; margin-left: 6px; }
+.price { margin-bottom: 0; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.price span { color: var(--muted); font-size: 11px; font-weight: 400; white-space: nowrap; }
+.ticket-note { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+.stepper { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.stepper button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #6a5537; border-radius: 9px; background: #edbc660c; color: var(--gold); font-size: 23px; line-height: 1; }
+.stepper button:hover:not(:disabled) { background: #edbc6626; }
+.stepper output { min-width: 26px; font-size: 15px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.order-summary { padding: 6px 2px 22px; }
+.order-summary p { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0; color: var(--muted); font-size: 13px; }
+.customer-details { border-top: 1px solid var(--border); padding-top: 22px; }
+.customer-details legend { float: left; width: 100%; }
+.field { clear: both; margin-bottom: 17px; }
+label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 600; }
+label span { color: var(--muted); font-size: 11px; font-weight: 400; }
+input, textarea { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #514535; border-radius: 8px; background: #171410; color: var(--text); font-size: 16px; scroll-margin: 30px 0 170px; }
+input::placeholder, textarea::placeholder { color: #a19789; font-size: 13px; }
+textarea { resize: vertical; }
+.field small, .privacy-note { display: block; color: var(--muted); font-size: 11px; margin: 7px 0 0; }
+.confirmation-note { margin: 22px 0 0; border-left: 2px solid #876737; padding-left: 12px; color: var(--muted); font-size: 12px; }
+.booking-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; padding: 17px 28px calc(17px + env(safe-area-inset-bottom)); background: #171410fa; border-top: 1px solid #80612d80; box-shadow: 0 -10px 40px #0003; }
+.booking-bar-inner { max-width: 1104px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.total-block p { margin: 0; }
+#ticket-count { font-size: 12px; color: var(--muted); }
+.total { font-size: 28px; font-weight: 750; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.booking-action { width: min(100%, 420px); }
+.reserve-button { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 50px; padding: 12px 16px; border: 0; border-radius: 9px; background: #25d366; color: #072b15; font-size: 14px; font-weight: 750; }
+.reserve-button:hover:not(:disabled) { background: #50e487; }
+.booking-action p { margin: 7px 0 0; color: var(--muted); font-size: 10px; text-align: center; }
+.booking-action a:hover, .noscript-note a { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .booking-layout { max-width: 540px; grid-template-columns: 1fr; padding: 100px 20px 180px; gap: 32px; }
+  .event-preview { position: static; }
+  .event-poster { border-radius: 12px; }
+  .booking-bar { padding: 13px 16px calc(13px + env(safe-area-inset-bottom)); }
+  .booking-bar-inner { gap: 16px; }
+  .total { font-size: 23px; }
+  .booking-action { width: auto; flex: 1; max-width: 340px; }
+  .reserve-button { font-size: 13px; padding: 12px 10px; gap: 6px; }
+}
+
+@media (max-width: 380px) {
+  .booking-layout { padding-right: 14px; padding-left: 14px; }
+  .ticket { padding: 12px; gap: 8px; }
+  .price { font-size: 18px; }
+  .price span { display: block; }
+  .total { font-size: 20px; }
+  .booking-bar-inner { gap: 10px; }
+  .reserve-button { font-size: 12px; }
+  .booking-action p { font-size: 9px; }
+}
+  </style>
+  <link rel="stylesheet" href="navigation.css">
+</head>
+<body>
+  <a class="skip-link" href="#booking">Skip to ticket reservation</a>
+  <header class="top">
+<div class="wrap">
+<a aria-label="Melissa's Food Court home" class="brand-logo" href="index.html">
+<img alt="Melissa's Food Court logo" src="images/melissas logo all white.png"/>
+</a>
+<button aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button" aria-controls="nav">
+     ☰
+    </button>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="experience.html">The experience</a><a href="parties.html">Parties</a><a href="event.html">Event</a><a href="contact.html">Contact</a></nav>
+</div>
+</header>
+
+  <main class="booking-layout">
+    <aside class="event-preview" aria-label="Event poster">
+      <img class="event-poster" src="images/events/believer-reservation.webp" width="1254" height="1254" alt="Believer live at Melissa’s Food Court, 29 January, 7 PM onwards. Normal tickets LKR 3,500 and VIP tickets LKR 4,500, fully redeemable." fetchpriority="high">
+    </aside>
+
+    <section id="booking" class="booking-panel" aria-labelledby="booking-title">
+      <h1 id="booking-title">Reserve your tickets.</h1>
+      <p class="redeemable"><span aria-hidden="true">✓</span> All tickets are 100% fully redeemable</p>
+
+      <form id="reservation-form">
+        <fieldset class="ticket-selection">
+          <legend><span class="section-number">01</span> Select your tickets</legend>
+          <div class="ticket">
+            <div class="ticket-info">
+              <h3 id="normal-label">Normal</h3>
+              <p class="price">LKR 3,500 <span>/ person</span></p>
+              <p class="ticket-note">Fully redeemable</p>
+            </div>
+            <div class="stepper" role="group" aria-labelledby="normal-label">
+              <button type="button" data-ticket="normal" data-change="-1" aria-label="Remove normal ticket" disabled>−</button>
+              <output id="normal-quantity" aria-label="Normal ticket quantity">0</output>
+              <button type="button" data-ticket="normal" data-change="1" aria-label="Add normal ticket">+</button>
+            </div>
+          </div>
+          <div class="ticket ticket-vip">
+            <div class="ticket-info">
+              <h3 id="vip-label">VIP <span class="vip-tag">PREMIUM</span></h3>
+              <p class="price">LKR 4,500 <span>/ person</span></p>
+              <p class="ticket-note">Fully redeemable</p>
+            </div>
+            <div class="stepper" role="group" aria-labelledby="vip-label">
+              <button type="button" data-ticket="vip" data-change="-1" aria-label="Remove VIP ticket" disabled>−</button>
+              <output id="vip-quantity" aria-label="VIP ticket quantity">0</output>
+              <button type="button" data-ticket="vip" data-change="1" aria-label="Add VIP ticket">+</button>
+            </div>
+          </div>
+          <div class="order-summary" aria-label="Ticket subtotals">
+            <p><span>Normal tickets</span><span id="normal-subtotal">LKR 0</span></p>
+            <p><span>VIP tickets</span><span id="vip-subtotal">LKR 0</span></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="customer-details">
+          <legend><span class="section-number">02</span> Your details</legend>
+          <div class="field">
+            <label for="customer-name">Full name <span>(required)</span></label>
+            <input id="customer-name" name="name" autocomplete="name" placeholder="Enter your full name" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="customer-phone">Contact number <span>(required)</span></label>
+            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 077 123 4567" required maxlength="25" aria-describedby="phone-hint">
+            <small id="phone-hint">Use a number our team can reach you on.</small>
+          </div>
+          <div class="field">
+            <label for="special-requests">Special requests <span>(optional)</span></label>
+            <textarea id="special-requests" name="requests" placeholder="Anything you’d like us to know?" maxlength="500" rows="3"></textarea>
+          </div>
+        </fieldset>
+        <p class="confirmation-note">Reservations are subject to availability and are confirmed only after our team replies.</p>
+      </form>
+      <noscript><p class="noscript-note">Please enable JavaScript to select tickets, or call <a href="tel:+94703003560">070 300 3560</a> to reserve.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="booking-bar" aria-label="Reservation total and checkout">
+    <div class="booking-bar-inner">
+      <div class="total-block" role="status" aria-live="polite" aria-atomic="true">
+        <p id="ticket-count">0 tickets selected</p>
+        <p class="total" id="order-total">LKR 0</p>
+      </div>
+      <div class="booking-action">
+        <button type="submit" form="reservation-form" class="reserve-button" id="reserve-button" disabled>Reserve via WhatsApp <span aria-hidden="true">↗</span></button>
+        <p>No payment taken here · <a href="tel:+94703003560">070 300 3560</a></p>
+      </div>
+    </div>
+  </footer>
+  <script>
+(() => {
+  'use strict';
+
+
+  const nav = document.getElementById('nav');
+  const toggle = document.querySelector('.menu-toggle');
+  function closeNavigation() {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation');
+    toggle.textContent = '☰';
+  }
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    toggle.textContent = open ? '×' : '☰';
+  });
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNavigation));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      closeNavigation();
+      toggle.focus();
+    }
+  });
+
+  const WHATSAPP_NUMBER = '94703003560';
+  const MAX_QUANTITY = 99;
+  const tickets = {
+    normal: { price: 3500, quantity: 0 },
+    vip: { price: 4500, quantity: 0 },
+  };
+  const form = document.getElementById('reservation-form');
+  const nameInput = document.getElementById('customer-name');
+  const phoneInput = document.getElementById('customer-phone');
+  const reserveButton = document.getElementById('reserve-button');
+  const quantityButtons = document.querySelectorAll('[data-ticket][data-change]');
+  const currency = new Intl.NumberFormat('en-LK', { maximumFractionDigits: 0 });
+  const money = (amount) => `LKR ${currency.format(amount)}`;
+
+  function getTotals() {
+    return Object.values(tickets).reduce((totals, ticket) => ({
+      quantity: totals.quantity + ticket.quantity,
+      amount: totals.amount + ticket.quantity * ticket.price,
+    }), { quantity: 0, amount: 0 });
+  }
+
+  function render() {
+    for (const [type, ticket] of Object.entries(tickets)) {
+      document.getElementById(`${type}-quantity`).value = ticket.quantity;
+      document.getElementById(`${type}-subtotal`).textContent = money(ticket.quantity * ticket.price);
+    }
+
+    quantityButtons.forEach((button) => {
+      const quantity = tickets[button.dataset.ticket].quantity;
+      button.disabled = Number(button.dataset.change) < 0
+        ? quantity === 0
+        : quantity === MAX_QUANTITY;
+    });
+
+    const totals = getTotals();
+    document.getElementById('ticket-count').textContent = `${totals.quantity} ticket${totals.quantity === 1 ? '' : 's'} selected`;
+    document.getElementById('order-total').textContent = money(totals.amount);
+    reserveButton.disabled = totals.quantity === 0;
+  }
+
+  quantityButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const ticket = tickets[button.dataset.ticket];
+      ticket.quantity = Math.min(MAX_QUANTITY, Math.max(0, ticket.quantity + Number(button.dataset.change)));
+      render();
+    });
+  });
+
+  function validateCustomer() {
+    nameInput.setCustomValidity(nameInput.value.trim() ? '' : 'Please enter your full name.');
+    const phone = phoneInput.value.trim();
+    const digits = phone.replace(/\D/g, '');
+    const validPhone = /^\+?[0-9() .-]+$/.test(phone) && digits.length >= 7 && digits.length <= 15;
+    phoneInput.setCustomValidity(validPhone ? '' : 'Please enter a valid contact number with 7 to 15 digits.');
+  }
+
+  [nameInput, phoneInput].forEach((input) => {
+    input.addEventListener('input', validateCustomer);
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const totals = getTotals();
+    if (totals.quantity === 0) return;
+
+    validateCustomer();
+    if (!form.reportValidity()) return;
+
+    const requests = document.getElementById('special-requests').value.trim();
+    const message = [
+      'Hi Melissa’s! 👋',
+      'I would like to reserve tickets for *RITMO DI NOTTE IV – BELIEVER LIVE*.',
+      '',
+      '📅 *EVENT DETAILS*',
+      'Date: 29 January 2027',
+      'Time: 7 PM onwards',
+      'Venue: Melissa’s Food Court, No. 151, Kandy Road, Yakkala',
+      '',
+      '🎟️ *RESERVATION DETAILS*',
+      `Normal tickets: ${tickets.normal.quantity} × ${money(tickets.normal.price)} = ${money(tickets.normal.quantity * tickets.normal.price)}`,
+      `VIP tickets: ${tickets.vip.quantity} × ${money(tickets.vip.price)} = ${money(tickets.vip.quantity * tickets.vip.price)}`,
+      `Total tickets: ${totals.quantity}`,
+      `*Total amount: ${money(totals.amount)}*`,
+      '100% fully redeemable',
+      '',
+      '👤 *CUSTOMER DETAILS*',
+      `Name: ${nameInput.value.trim()}`,
+      `Contact number: ${phoneInput.value.trim()}`,
+      `Special requests: ${requests || 'None'}`,
+      '',
+      'Kindly confirm ticket availability, payment details and the reservation procedure.',
+      'Thank you!',
+    ].join('\n');
+
+    window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  });
+
+  render();
+})();
+  </script>
+</body>
+</html>
